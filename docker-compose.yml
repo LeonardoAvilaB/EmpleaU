@@ -1,0 +1,16 @@
+services:
+  empleau-db:
+    image: postgres:17
+    container_name: empleau-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: empleau
+      POSTGRES_PASSWORD: ${EMPLEAU_DB_PASSWORD}
+      POSTGRES_DB: empleau_db
+    ports:
+      - "127.0.0.1:5435:5432"
+    volumes:
+      - empleau_db_data:/var/lib/postgresql/data
+
+volumes:
+  empleau_db_data:
