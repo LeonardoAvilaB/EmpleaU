@@ -43,7 +43,8 @@ Repositorio de UniConnect SCZ: https://github.com/LeonardoAvilaB/uniconnect-scz
 | Patrón | Uso |
 |---|---|
 | Facade | `UniConnectClient` oculta el login de sistema, el token y las llamadas al gateway |
-| Strategy | Criterios de ranking de candidatos |
+| Strategy | `EnvioCorreo`: el envío de correos se intercambia (consola en desarrollo, SMTP después) sin tocar el registro |
+| Strategy | Criterios de ranking de candidatos (próximo paso) |
 | Observer | Notificaciones al publicar ofertas |
 | State | Flujo de la postulación |
 | Builder + Template Method | CV y certificado en PDF |
@@ -71,6 +72,8 @@ Requisitos: Node.js 22 o superior, Docker y UniConnect SCZ en ejecución con su 
    npm run start:dev
    ```
 4. Documentación: http://localhost:3010/docs
+
+En desarrollo, los correos se muestran en la consola de `empleau-api` (`CorreoSimulado`), incluido el código de verificación del registro de estudiantes.
 
 ## Autor
 

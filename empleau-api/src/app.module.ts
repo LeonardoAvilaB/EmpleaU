@@ -4,7 +4,11 @@ import { APP_GUARD } from '@nestjs/core';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { JwtAuthGuard } from './common/guards/jwt-auth.guard';
 import { RolesGuard } from './common/guards/roles.guard';
+import { CorreoModule } from './correo/correo.module';
 import { CuentasModule } from './cuentas/cuentas.module';
+import { EmpresasModule } from './empresas/empresas.module';
+import { EstudiantesModule } from './estudiantes/estudiantes.module';
+import { RegistroModule } from './registro/registro.module';
 import { UniConnectModule } from './uniconnect/uniconnect.module';
 
 @Module({
@@ -23,8 +27,12 @@ import { UniConnectModule } from './uniconnect/uniconnect.module';
         synchronize: config.get<string>('DB_SYNCHRONIZE') === 'true',
       }),
     }),
-    CuentasModule,
+    CorreoModule,
     UniConnectModule,
+    CuentasModule,
+    EstudiantesModule,
+    EmpresasModule,
+    RegistroModule,
   ],
   providers: [
     { provide: APP_GUARD, useClass: JwtAuthGuard },

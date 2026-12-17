@@ -12,7 +12,7 @@ import type { Rol } from '../common/interfaces/usuario-autenticado.interface';
 import { CuentaEntity } from './entities/cuenta.entity';
 import { PasswordService } from './password.service';
 
-interface NuevaCuenta {
+export interface NuevaCuenta {
   email: string;
   password: string;
   nombre: string;
@@ -50,11 +50,16 @@ export class CuentasService implements OnApplicationBootstrap {
   }
 
   async crear(datos: NuevaCuenta): Promise<CuentaEntity> {
+    const guardada = await this.cuentas.save(await this.preparar(datos));
+    return this.buscarPorId(guardada.id);
+  }
+
+  async preparar(datos: NuevaCuenta): Promise<CuentaEntity> {
     const email = datos.email.trim().toLowerCase();
     if (await this.cuentas.exists({ where: { email } })) {
       throw new ConflictException(`Ya existe una cuenta con el correo ${email}`);
     }
-    const cuenta = this.cuentas.create({
+    return this.cuentas.create({
       email,
       nombre: datos.nombre.trim(),
       rol: datos.rol,
@@ -62,8 +67,6 @@ export class CuentasService implements OnApplicationBootstrap {
       activo: true,
       ultimoAcceso: null,
     });
-    const guardada = await this.cuentas.save(cuenta);
-    return this.buscarPorId(guardada.id);
   }
 
   async existeEmail(email: string): Promise<boolean> {
